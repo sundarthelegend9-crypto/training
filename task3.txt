@@ -1,0 +1,57 @@
+The Railway Cargo Loading Challenge
+
+Problem Statement
+
+A railway logistics corporation managed by Jonathan transports cargo containers of different weights using a specially designed cargo train.
+
+The containers arrive at the loading station in a predetermined sequence, and their order cannot be changed. Each day, the train transports a consecutive group of containers whose combined weight does not exceed its carrying capacity.
+
+A container cannot be divided into smaller portions, and every container must be transported within D days.
+
+The production manager, Madhumitha, wants to hire a train with the smallest possible carrying capacity because hiring costs increase with capacity.
+
+Given the container weights and the maximum permitted delivery duration, determine the minimum train capacity required to complete the transportation.
+
+
+
+
+import java.util.*;
+class Main{
+    public static void main(String[] args){
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+        int d=sc.nextInt();
+        int a[]=new int[n];
+        long max=0,sum=0;
+        for(int i=0;i<n;i++){
+            a[i]=sc.nextInt();
+            if(a[i]>max){
+                max=a[i];
+            }
+            sum+=a[i];
+        }
+        long c=max;
+        while(c<=sum){
+            int days=1;
+            long w=0;
+            for(int i=0;i<n;i++){
+                if(w+a[i]<=c){
+                    w+=a[i];
+                }
+                else{
+                    days++;
+                    w=a[i];
+                }
+            }
+            if(days<=d){
+                break;
+            }
+            c++;
+        }
+        System.out.println(c);
+    }
+}
+output:
+10 5 
+1 2 3 4 5 6 7 8 9 10
+15

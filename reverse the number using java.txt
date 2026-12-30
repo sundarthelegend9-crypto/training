@@ -1,0 +1,22 @@
+import java.util.Scanner;
+class Reverse
+{
+    static int num, rev = 0;
+    static int reverse()
+    {
+        if(num == 0)
+        {
+            return rev;
+        }
+        rev = rev * 10 + num % 10;
+        num = num / 10;
+        return reverse();
+    }
+    public static void main(String args[])
+    {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter a number: ");
+        num = sc.nextInt();
+        System.out.println("Reversed Number: " + reverse());
+    }
+}

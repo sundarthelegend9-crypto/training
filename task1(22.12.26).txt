@@ -1,0 +1,82 @@
+import java.util.Scanner;
+
+class TravelExpense {
+
+    // Transportation only
+    double calculateExpense(int distance) {
+        return distance * 12;
+    }
+
+    // Transportation + Accommodation
+    double calculateExpense(int distance, int days) {
+        return (distance * 12) + (days * 1500);
+    }
+
+    // Transportation + Accommodation + Food
+    double calculateExpense(int distance, int days, int persons) {
+        return (distance * 12)
+                + (days * 1500)
+                + (persons * days * 500);
+    }
+
+    // Calculate discount
+    double calculateDiscount(double amount) {
+        if (amount >= 10000) {
+            return amount * 0.10;
+        }
+        return 0;
+    }
+
+    // Calculate final amount
+    double calculateFinalAmount(double amount) {
+        return amount - calculateDiscount(amount);
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        TravelExpense obj = new TravelExpense();
+
+        int T = sc.nextInt();
+
+        double amount = 0;
+
+        if (T == 1) {
+            int distance = sc.nextInt();
+            amount = obj.calculateExpense(distance);
+        }
+        else if (T == 2) {
+            int distance = sc.nextInt();
+            int days = sc.nextInt();
+
+            amount = obj.calculateExpense(distance, days);
+        }
+        else if (T == 3) {
+            int distance = sc.nextInt();
+            int days = sc.nextInt();
+            int persons = sc.nextInt();
+
+            amount = obj.calculateExpense(distance, days, persons);
+        }
+
+        double discount = obj.calculateDiscount(amount);
+        double finalAmount = obj.calculateFinalAmount(amount);
+
+        System.out.printf("%.2f%n", amount);
+        System.out.printf("%.2f%n", discount);
+        System.out.printf("%.2f%n", finalAmount);
+
+        sc.close();
+    }
+}
+
+
+
+output:
+23
+0.00
+0.00
+0.00

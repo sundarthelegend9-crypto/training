@@ -1,0 +1,58 @@
+The Secret Communication Analysis
+
+Concepts: String traversal, character classification and ASCII values.
+
+Problem Statement
+
+A cybersecurity organization develops a communication monitoring system under the supervision of Dr. Alexander. Every message received by the organization contains a combination of uppercase letters, lowercase letters, numerical digits, spaces and special characters.
+
+Before transferring the messages to the investigation department, his assistant, Nandhini, must prepare a statistical report describing the composition of each message.
+
+The report must separately identify the number of uppercase letters, lowercase letters, digits, spaces and special characters present in the received message.
+
+Write a Java program to generate the required communication report.
+
+Input Format
+
+A single line containing a string S representing the received message.
+
+Output Format
+
+Print five space-separated integers representing the number of uppercase letters, lowercase letters, digits, spaces and special characters, respectively.
+
+
+
+import java.util.*;
+public class Main {
+public static void main(String[] args) {
+Scanner sc = new Scanner(System.in);
+String s = sc.nextLine();
+int upper = 0, lower = 0, digit = 0;
+int space = 0, special = 0;
+for (int i = 0; i < s.length(); i++) {
+char ch = s.charAt(i);
+if (ch >= 'A' && ch <= 'Z') {
+upper++;
+}
+else if (ch >= 'a' && ch <= 'z') {
+lower++;
+}
+else if (ch >= '0' && ch <= '9') {
+digit++;
+}
+else if (ch == ' ') {
+space++;
+}
+else {
+special++;
+}
+}
+System.out.println(upper + " " + lower + " " +digit + " " + space + " " + special);
+sc.close();
+}
+}
+
+
+output:
+1
+0 0 1 0 0

@@ -1,0 +1,29 @@
+import java.util.*;
+class Main {
+    public static void main(String[] args)throws add_excep {
+        Scanner sc = new Scanner(System.in);
+        int a=sc.nextInt();
+        int b=sc.nextInt();
+        int c=sc.nextInt();
+        if(a>100||b>100||c>100){
+            throw new add_excep();
+        }
+        else{
+            System.out.println("valid mark");
+        }
+    }
+}
+class add_excep extends Exception{
+    public add_excep(){
+        System.out.println("invalid mark");
+    }
+}
+
+
+
+
+output:
+100
+2
+7
+valid mark

@@ -1,0 +1,34 @@
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        try {
+            Scanner sc = new Scanner(System.in);
+            int a = sc.nextInt();
+            int b = sc.nextInt();
+            int c = a + b;
+            if (c > 500) {
+                throw new Add_Excep();
+            } else {
+                System.out.println(c);
+            }
+        }
+        catch (Add_Excep e) {
+            System.out.println(e.getMessage());
+        }
+    }
+}
+class Add_Excep extends Exception {
+    public Add_Excep() {
+        super("Boundary exceeded Exception occurred");
+    }
+}
+
+
+
+
+
+
+output:
+100
+200
+300

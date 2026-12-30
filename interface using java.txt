@@ -1,0 +1,35 @@
+import java.util.*;
+public class main{
+    public static void main(String arg[]){
+        Scanner sc=new Scanner(System.in);
+        Stud s=new Stud();
+        int ch=sc.nextInt();
+        s.academicscore(ch);
+        int sp=sc.nextInt();
+        if(sp==1 || sp>0){
+            int m=sc.nextInt();
+            s.medals(m);
+        }
+        else{
+            System.out.println("Not in sports");
+        }
+    }
+}
+interface Academic{
+    public void academicscore(int n);
+}
+interface Sports
+{
+    public void medals(int m);
+}
+class Stud implements Academic,Sports{
+    public void academicscore(int ch){
+        if(ch==1)
+            System.out.println("pass");
+        if(ch==2)
+            System.out.println("fail");
+    }
+    public void medals(int m){
+        System.out.println(m);
+    }
+}

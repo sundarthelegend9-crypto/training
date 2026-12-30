@@ -1,0 +1,52 @@
+The Emergency Water Storage Facility
+
+Problem Statement
+
+An environmental organization led by Sophia plans to establish a temporary water storage facility between two vertical supporting walls. Several possible walls are already constructed along a straight horizontal surface.
+
+Each wall has a recorded height, and the distance between two neighboring walls is exactly one metre. The organization must select exactly two walls to form the boundaries of the storage facility.
+
+The maximum water level is limited by the shorter selected wall, while the horizontal distance between the selected walls determines the width of the storage region. Intermediate walls are ignored when calculating the ideal storage capacity.
+
+Given the heights of all available walls, determine the maximum cross-sectional area that can be enclosed.
+
+
+
+
+import java.util.Scanner;
+
+class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+        int[] height = new int[n];
+
+        for (int i = 0; i < n; i++) {
+            height[i] = sc.nextInt();
+        }
+
+        int left = 0, right = n - 1;
+        int max = 0, res = 0;
+
+        while (left < right) {
+            res = (right - left) *
+                 Math.min(height[left], height[right]);
+
+            max = Math.max(max, res);
+
+            if (height[left] < height[right]) {
+                left++;
+            } else {
+                right--;
+            }
+        }
+
+        System.out.println(max);
+        sc.close();
+    }
+}
+output:
+2
+1 1
+1

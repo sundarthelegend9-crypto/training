@@ -1,0 +1,99 @@
+The International Courier Booking System
+
+Difficulty: Basic to Intermediate
+
+Concepts: Parameterized constructors, constructor overloading, this keyword and instance methods.
+
+Problem Statement
+
+An international courier company managed by Christopher provides three different delivery services to its customers. Some customers prefer regular delivery, while others require faster transportation or additional insurance protection for valuable packages.
+
+The company charges ₹40 per kilogram for every package. Express delivery requires an additional charge of ₹100. Customers selecting insured delivery must pay an additional insurance charge equal to 2% of the declared package value.
+
+The booking system must support three different ways of registering a package depending on the information provided by the customer.
+
+When only the package identification number and weight are provided, regular delivery is automatically selected. When an express delivery option is provided, the corresponding delivery charge must be included. When the declared package value is also provided, the insurance charge must be calculated in addition to any applicable express delivery charge.
+
+Write a Java program that creates courier booking objects using different constructors and calculates their final transportation charges.
+
+
+
+program:
+import java.util.*;
+class Bank
+{
+int id=0,exp=0;
+double wei=0,val=0;
+Bank(int id,double wei)
+{
+this.id=id;
+this.wei=wei;
+}
+Bank(int id,double wei,int exp)
+{
+this.id=id;
+this.wei=wei;
+this.exp=exp;
+}
+Bank(int id,double wei,int exp,double val)
+{
+this.id=id;
+this.wei=wei;
+this.exp=exp;
+this.val=val;
+}
+public double calculate()
+{
+double res=0;
+res=wei*40;
+if(exp==1)
+res=res+100;
+if(val!=0)
+res=res+((val*2)/100);
+return res;
+}
+public void print()
+{
+System.out.print(id+" ");
+System.out.printf("%.2f\n",calculate());
+}
+public static void main(String arg[])
+{
+Scanner sc=new Scanner(System.in);
+int ch=sc.nextInt();
+switch(ch)
+{
+case 1:
+int id1=sc.nextInt();
+double w1=sc.nextDouble();
+Bank b1=new Bank(id1,w1);
+b1.print();
+break;
+case 2:
+int id2=sc.nextInt();
+double w2=sc.nextDouble();
+int exp2=sc.nextInt();
+Bank b2=new Bank(id2,w2,exp2);
+b2.print();
+break;
+case 3:
+int id3=sc.nextInt();
+double w3=sc.nextDouble();
+int exp3=sc.nextInt();
+double val=sc.nextDouble();
+Bank b3=new Bank(id3,w3,exp3,val);
+b3.print();
+break;
+}
+}
+}
+
+
+
+
+output:
+2
+4
+18
+21
+4 720.00

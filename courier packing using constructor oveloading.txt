@@ -1,0 +1,54 @@
+import java.util.Scanner;
+class CourierBooking {
+int packageId;
+double weight, declaredValue;
+boolean expressDelivery;
+CourierBooking(int packageId, double weight) {
+this(packageId, weight, false, 0);
+}
+CourierBooking(int packageId, double weight, boolean expressDelivery) {
+this(packageId, weight, expressDelivery, 0);
+}
+CourierBooking(int packageId, double weight, boolean expressDelivery, double declaredValue) {
+this.packageId = packageId;
+this.weight = weight;
+this.expressDelivery = expressDelivery;
+this.declaredValue = declaredValue;
+}
+double calculateCharge() {
+return weight * 40 + (expressDelivery ? 100 : 0)+ declaredValue * 0.02;
+}
+void displayBooking() {
+System.out.println(packageId);
+System.out.printf("%.2f%n", calculateCharge());
+}
+}
+public class Main {
+public static void main(String[] args) {
+Scanner sc = new Scanner(System.in);
+int t = sc.nextInt();
+int id = sc.nextInt();
+double weight = sc.nextDouble();
+CourierBooking b;
+if (t == 1)
+b = new CourierBooking(id, weight);
+else if (t == 2)
+b = new CourierBooking(id, weight, sc.nextInt() == 1);
+else
+b = new CourierBooking(id, weight, sc.nextInt() == 1, sc.nextDouble());
+b.displayBooking();
+sc.close();
+}
+}
+
+
+
+
+output:
+67
+7
+8
+9
+0
+7
+320.00

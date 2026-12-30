@@ -1,0 +1,118 @@
+The International Student Certification System
+Concepts: Multilevel inheritance, constructor chaining and inherited member accessibility.
+
+Problem Statement
+An international educational institution introduces a professional certification programme for students completing both academic and technical training.
+
+The institution already maintains a basic student information system containing registration numbers and student names. A separate academic module maintains the marks obtained by each student in three subjects.
+
+The certification department wants to extend these existing modules to determine whether a student qualifies for professional certification.
+
+A student qualifies for a Gold certificate if the average mark is at least 85, a Silver certificate if the average is at least 70, and a Bronze certificate if the average is at least 50.
+
+However, a student who scores below 40 in any individual subject is not eligible for certification, irrespective of the average mark.
+
+Write a Java program to integrate student information, academic performance and certification eligibility using a three-level inheritance structure.
+
+
+
+
+import java.util.*;
+
+class Student {
+    int regNo;
+    String name;
+
+    Student(int r, String n) {
+        regNo = r;
+        name = n;
+    }
+}
+
+class Academic extends Student {
+    int m1, m2, m3;
+    double avg;
+
+    Academic(int r, String n, int a, int b, int c) {
+        super(r, n);
+
+        m1 = a;
+        m2 = b;
+        m3 = c;
+
+        avg = (m1 + m2 + m3) / 3.0;
+    }
+}
+
+class Certification extends Academic {
+
+    Certification(int r, String n, int a, int b, int c) {
+        super(r, n, a, b, c);
+    }
+
+    void display() {
+        System.out.println("Registration Number: " + regNo);
+        System.out.println("Student Name: " + name);
+
+        System.out.println("Mark 1: " + m1);
+        System.out.println("Mark 2: " + m2);
+        System.out.println("Mark 3: " + m3);
+
+        System.out.println("Average: " + avg);
+
+        if (m1 < 40 || m2 < 40 || m3 < 40) {
+            System.out.println("Not Eligible for Certification");
+        }
+        else if (avg >= 85) {
+            System.out.println("Gold Certificate");
+        }
+        else if (avg >= 70) {
+            System.out.println("Silver Certificate");
+        }
+        else if (avg >= 50) {
+            System.out.println("Bronze Certificate");
+        }
+        else {
+            System.out.println("Not Eligible for Certification");
+        }
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        int r = sc.nextInt();
+        sc.nextLine();
+
+        String n = sc.nextLine();
+
+        int a = sc.nextInt();
+        int b = sc.nextInt();
+        int c = sc.nextInt();
+
+        Certification obj =
+            new Certification(r, n, a, b, c);
+
+        obj.display();
+    }
+}
+
+
+
+
+
+output:
+101
+sudalai
+90
+85
+45
+Registration Number: 101
+Student Name: sudalai
+Mark 1: 90
+Mark 2: 85
+Mark 3: 45
+Average: 73.33333333333333
+Silver Certificate

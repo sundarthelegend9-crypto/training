@@ -1,0 +1,67 @@
+The Smart Electricity Billing System
+Difficulty: Basic
+
+Concepts: Class creation, instance variables, objects and instance methods.
+
+Problem Statement
+An electricity distribution company managed by Mr. Anderson plans to replace its manual billing process with a computerized system. Every household registered with the company has a unique consumer identification number, a consumer name and a record of electricity consumption.
+
+The billing officer, Dharshini, introduces a progressive charging system in which the first 100 units are charged at ₹2 per unit, the next 100 units at ₹3 per unit and any remaining units at ₹5 per unit.
+
+Additionally, every household must pay a fixed maintenance charge of ₹50, irrespective of its electricity consumption.
+
+The company wants to maintain each household's information as an independent entity so that electricity bills can be calculated and displayed without affecting other consumers' records.
+
+Write a Java program using classes, objects and methods to generate the electricity bill.
+
+
+
+import java.util.Scanner;
+class ElectricityBill {
+    int consumerId;
+    String consumerName;
+    int unitsConsumed;
+    void setDetails(int id, String name, int units) {
+        consumerId = id;
+        consumerName = name;
+        unitsConsumed = units;
+    }
+    double calculateBill() {
+        double bill = 0;
+ if (unitsConsumed <= 100) {
+ bill = unitsConsumed * 2;
+ } 
+else if (unitsConsumed <= 200) {
+ bill = (100 * 2) + (unitsConsumed - 100) * 3;
+      } 
+else {
+ bill = (100 * 2) + (100 * 3)  + (unitsConsumed - 200) * 5;
+ }
+bill = bill + 50;
+return bill;
+    }
+void displayBill() {
+    System.out.println(consumerId + " " + consumerName);
+    System.out.printf("%.2f%n", calculateBill());
+    }
+public static void main(String[] args) {
+ Scanner sc = new Scanner(System.in);
+ElectricityBill obj = new ElectricityBill();
+ int id = sc.nextInt();
+sc.nextLine();
+String name = sc.nextLine();
+int units = sc.nextInt();
+obj.setDetails(id, name, units);
+obj.displayBill();
+ sc.close();
+    }
+}
+
+
+
+output:
+01
+sudalai
+80
+101 sudalai
+210.00

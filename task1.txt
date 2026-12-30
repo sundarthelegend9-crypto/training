@@ -1,0 +1,42 @@
+The Historical Temperature Investigation
+
+Problem Statement
+
+Meteorologists Robert, Nandhini, and Stephen collect daily temperature readings from a remote research station.
+
+During their investigation, they decide to calculate how long each researcher must wait before experiencing a temperature strictly higher than the temperature recorded on a particular day.
+
+The waiting period is measured in days. If no warmer day occurs during the remaining observation period, the waiting period for that day must be recorded as zero.
+
+Given the temperature records in chronological order, generate the waiting period report for every recorded day.
+
+
+
+import java.util.*;
+class Main{
+public static void main(String[] args){
+    Scanner sc=new Scanner(System.in);
+    int n=sc.nextInt();
+    int[] a=new int[n];
+    int[] ans=new int[n];
+    for(int i=0;i<n;i++){
+        a[i]=sc.nextInt();
+    }
+    for(int i=0;i<n;i++){
+        ans[i]=0;
+        for(int j=i+1;j<n;j++){
+            if(a[j]>a[i]){
+                ans[i]=j-i;
+                break;
+            }
+        }
+    }
+    for(int i=0;i<n;i++){
+        System.out.print(ans[i]+" ");
+    }
+}
+}
+output:
+8
+73 74 75 71 69 72 76 73
+1 1 4 2 1 1 0 0 

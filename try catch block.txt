@@ -1,0 +1,25 @@
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        try{
+            Scanner sc=new Scanner(System.in);
+            int a=sc.nextInt();
+            int b=sc.nextInt();
+            System.out.println(a/b);
+        }
+        catch(ArithmeticException e){
+            System.out.println("Divide by zero");
+        }
+        catch(InputMismatchException e){
+            System.out.println("Input format is wrong");
+        }
+    }
+}
+
+
+
+
+output:
+10
+2
+5
