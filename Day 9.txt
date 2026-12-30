@@ -1,0 +1,119 @@
+1.pangram or not:
+
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        String a=sc.next();
+        String b=sc.next();
+      int freq[]=new int[26];
+                for(int i=0;i<a.length();i++)
+                    freq[a.charAt(i)-'a']++;
+                for(int i=0;i<26;i++)
+                    {
+                if(freq[i]==0)
+                    System.out.println("Not Pangram");
+                    }
+ 
+                System.out.println("Pangram");
+    }
+}
+
+o/p:
+
+abcdefghijklmnopqrstuvwxyz
+mari
+Pangram
+----------------------------------------------------------------------------------------------------------------------------
+
+2.Repeat string by count:
+
+import java.util.Scanner;
+public class RepeatStringByCount {
+    public static void main(String[] args) {
+        Scanner scanner=new Scanner(System.in);
+        String input=scanner.nextLine();
+        StringBuilder currentSegment=new StringBuilder();
+        StringBuilder result = new StringBuilder();
+        int count = 0;
+        for (int i = 0; i < input.length(); i++) {
+            char ch = input.charAt(i);
+            if (Character.isDigit(ch)) {
+                count = count * 10 + (ch - '0');
+            } else {
+                if (count > 0) {
+                    appendRepeated(result, currentSegment.toString(), count);
+                    currentSegment.setLength(0);
+                    count = 0;
+                }
+                currentSegment.append(ch);
+            }
+        }
+        if (count > 0) {
+            appendRepeated(result, currentSegment.toString(), count);
+        } else if (currentSegment.length() > 0) {
+            result.append(currentSegment);
+        }
+        System.out.println("Output: " + result.toString());
+        scanner.close();
+    }
+    private static void appendRepeated(StringBuilder target, String segment, int count) {
+        for (int i = 0; i < count; i++) {
+            target.append(segment);
+        }
+    }
+}
+o/p:
+
+abc3as2
+Output: abcabcabcasas
+
+----------------------------------------------------------------------------------------------------------------------------
+
+3.Code check the string is possible or not
+
+import java.util.Scanner;
+class Main{
+public static void main(String[] args){
+Scanner sc=new Scanner(System.in);
+String a=sc.nextLine().toLowerCase();
+int[] freq=new int[26];
+for(int i=0;i<a.length();i++){
+char ch=a.charAt(i);
+if(ch>='a'&&ch<='z'){
+freq[ch-'a']++;
+}
+}
+int oddCount=0;
+for(int i=0;i<26;i++){
+if(freq[i]%2!=0){
+oddCount++;
+}
+}
+if(oddCount>1){
+System.out.println("not possible");
+return;
+}
+StringBuilder st=new StringBuilder();
+StringBuilder mid=new StringBuilder();
+for(int i=0;i<26;i++){
+char ch=(char)(i+'a');
+if(freq[i]%2!=0){
+mid.append(ch);
+}
+for(int j=0;j<freq[i]/2;j++){
+st.append(ch);
+}
+}
+String end=new StringBuilder(st).reverse().toString();
+System.out.println("possible");
+System.out.println(st.toString()+mid.toString()+end);
+}
+}
+
+o/p:
+
+aabbcc
+possible
+abccba
+

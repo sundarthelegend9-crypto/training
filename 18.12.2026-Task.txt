@@ -1,0 +1,189 @@
+1.The Historical Temperature Investigation
+
+Problem Statement
+
+Meteorologists Robert, Nandhini, and Stephen collect daily temperature readings from a remote research station.
+
+During their investigation, they decide to calculate how long each researcher must wait before experiencing a temperature strictly higher than the temperature recorded on a particular day.
+
+The waiting period is measured in days. If no warmer day occurs during the remaining observation period, the waiting period for that day must be recorded as zero.
+
+Given the temperature records in chronological order, generate the waiting period report for every recorded day.
+
+Input Format
+
+The first line contains an integer N representing the number of recorded days.
+
+The second line contains N temperature readings.
+
+Output Format
+
+Print N integers representing the waiting period for the next strictly warmer day.
+
+Sample Input 1:
+8
+73 74 75 71 69 72 76 73
+
+Sample Output 1:
+1 1 4 2 1 1 0 0
+
+Sample Input 2:
+4
+30 40 50 60
+
+Sample Output 2:
+1 1 1 0
+
+Sample Input 3:
+4
+60 50 40 30
+
+Sample Output 3:
+0 0 0 0
+
+Constraints
+
+1 ≤ N ≤ 10⁵
+
+−100 ≤ arr[i] ≤ 100
+
+Equal temperatures do not qualify as warmer days.
+
+Expected time complexity: O(N).
+
+Expected auxiliary space complexity: O(N).
+
+program:
+
+import java.util.*;
+
+public class Main{
+    public static void main(String[] args){
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        int[] arr = new int[n];
+        int[] result = new int[n];
+        for(int i=0;i<n;i++){
+            arr[i] = sc.nextInt();
+        }
+        for(int i=0;i<n;i++){
+            result[i]=0;
+            for(int j=i+1;j<n;j++){
+                if(arr[j]>arr[i]){
+                    result[i]=j-i;
+                    break;
+                }
+            }
+        }
+        for (int i=0;i<n;i++){
+            System.out.print(result[i]+" ");
+        }
+        sc.close();
+    }
+}
+
+o/P:
+
+4
+30 40 50 60
+1 1 1 0
+
+------------------------------------------------------------------------------------------------------------------------------------------
+
+2.The Emergency Water Storage Facility
+
+Problem Statement
+
+An environmental organization led by Sophia plans to establish a temporary water storage facility between two vertical supporting walls. Several possible walls are already constructed along a straight horizontal surface.
+
+Each wall has a recorded height, and the distance between two neighboring walls is exactly one metre. The organization must select exactly two walls to form the boundaries of the storage facility.
+
+The maximum water level is limited by the shorter selected wall, while the horizontal distance between the selected walls determines the width of the storage region. Intermediate walls are ignored when calculating the ideal storage capacity.
+
+Given the heights of all available walls, determine the maximum cross-sectional area that can be enclosed.
+
+Maximum enclosed area: 49 square units
+
+Input Format
+
+The first line contains an integer N representing the number of walls.
+
+The second line contains N wall heights.
+
+Output Format
+
+Print the maximum enclosed area.
+
+Sample Input 1:
+9
+1 8 6 2 5 4 8 3 7
+
+Sample Output 1:
+49
+
+Sample Input 2:
+2
+1 1
+
+Sample Output 2:
+1
+
+Sample Input 3:
+5
+1 2 3 4 5
+
+Sample Output 3:
+6
+
+Constraints
+
+2 ≤ N ≤ 10⁵
+
+0 ≤ arr[i] ≤ 10⁹
+
+Exactly two different walls must be selected.
+
+Use long for the area.
+
+Expected time complexity: O(N).
+
+Expected auxiliary space complexity: O(1).
+
+program:
+
+import java.util.*;
+public class Main{
+    public static void main(String[] args){
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+        int[] arr=new int[n];
+        for(int i=0;i<n;i++) {
+            arr[i]=sc.nextInt();
+        }
+        int left=0;
+        int right=n-1;
+        long maxArea=0;
+        while(left<right) {
+            long height=Math.min(arr[left],arr[right]);
+            long width=right-left;
+            long area=height*width;
+            if(area>maxArea){
+                maxArea=area;
+            }
+
+            if arr[left]<arr[right]){
+                left++;
+            } else{
+                right--;
+            }
+        }
+        System.out.println(maxArea);
+        sc.close();
+    }
+}
+
+o/p:
+
+5
+1 2 3 4 5
+6

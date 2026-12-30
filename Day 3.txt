@@ -1,0 +1,161 @@
+1.The Numerical Identity Card
+
+Difficulty: Intermediate
+
+Problem Statement:
+
+A government organization introduces a special identification card for participants attending a mathematics competition. Each participant receives a positive numerical identification code.
+
+The verification officer, Mr. Dinesh, examines the code by adding all its individual digits. He then divides the original identification number by the calculated digit total. If the division produces no remainder, the identification card is accepted.
+
+His colleague, Victoria, wants to automate the verification process to handle a large number of participants efficiently.
+
+Given an identification number, help Victoria calculate its digit total and determine whether the identification card is accepted.
+
+Sample Input 1:
+
+18
+
+Sample Output 1:
+
+Digit Total: 9
+
+Accepted
+
+Sample Input 2:
+
+1729
+
+Sample Output 2:
+
+Digit Total: 19
+
+Accepted
+
+Sample Input 3:
+
+19
+
+Sample Output 3:
+
+Digit Total: 10
+
+Rejected
+
+Constraints:
+
+1 ≤ N ≤ 10⁹
+
+Do not use String conversion.
+
+Use modulus, division, and looping statements.
+
+program:
+
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        int a=sc.nextInt();   
+        int digittotal=0;
+        while(a>0){
+            int digit=a%10;
+            digittotal+=digit;
+            a=a/10;
+        }
+        System.out.println("DigitTotal:"+digittotal);
+        if(digittotal%2==1){
+            System.out.println("Accepted");
+        }
+        else{
+            System.out.println("Not-Accepted");
+        }
+        }
+    }
+
+o/p:
+
+1729
+DigitTotal:19
+Accepted
+
+----------------------------------------------------------------------------------------------------------------------------
+
+2.
+import java.util.*;
+class Fact
+    {
+        public static int fact(int n)
+        {
+            if(n==0)
+                return 1;
+            return n*fact(n-1);
+        }
+        public static void main(String arg[])
+        {
+            Scanner sc=new Scanner(System.in);
+            int num=sc.nextInt();
+            System.out.println(fact(num));
+        }
+    }
+
+-----------------------------------------------------------------------------------------------------------------------------
+
+3.
+
+import java.util.*;
+
+public class fibb {
+    static int fibb(int n) {
+        if (n==0) {
+            return 0;
+        }
+        if (n==1) {
+            return 1;
+        }
+        return fibb(n-1)+fibb(n-2);
+    }
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        int num=sc.nextInt();
+        for (int i=0;i<num;i++) {
+            System.out.println(fibb(i));
+        }
+    }
+}
+
+----------------------------------------------------------------------------------------------------------------------------
+
+4.
+
+import java.util.*;
+class Main
+    {
+        static int[] arr;
+        public static int fib(int n)
+        {
+            if(n==0)
+                return 0;
+         if(n==1)
+               return 1;
+            if(arr[n]!=-1)
+                return arr[n];
+                return arr[n]=fib(n-1)+fib(n-2);
+        }
+        public static void main(String arg[])
+        {
+            Scanner sc=new Scanner(System.in);
+            int n=sc.nextInt();
+            arr = new int[Math.max(n, 2)];
+            Arrays.fill(arr, -1);
+            for(int i=0;i<n;i++)
+            System.out.print(fib(i)+" ");
+        }
+    }
+
+o/p:
+
+8
+0 1 1 2 3 5 8 13 
+
+----------------------------------------------------------------------------------------------------------------------------

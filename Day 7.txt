@@ -1,0 +1,431 @@
+1.The Museum's Missing Artifact
+
+Problem Statement
+
+An international museum managed by Dr. Elizabeth receives a collection of historical artifacts numbered consecutively from 1 to N. During transportation, exactly one artifact disappears from the collection.
+
+The remaining artifacts arrive in an unordered arrangement, making it difficult for the museum assistant, Naveen, to identify the missing artifact by manually examining the identification numbers.
+
+The museum director confirms that none of the remaining identification numbers are duplicated and every number belongs to the original collection.
+
+Given the original collection size and the identification numbers of the received artifacts, help Naveen identify the missing artifact.
+
+Input Format
+
+The first line contains N, the original number of artifacts.
+
+The second line contains N − 1 distinct identification numbers.
+
+Output Format
+
+Print the missing artifact identification number.
+
+Sample Input 1:
+5
+1 2 4 5
+
+Sample Output 1:
+3
+
+Sample Input 2:
+6
+6 1 2 3 4
+
+Sample Output 2:
+5
+
+Sample Input 3:
+4
+2 3 4
+
+Sample Output 3:
+1
+
+program:
+
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+     Scanner sc=new Scanner(System.in);
+     int n=sc.nextInt();
+     int arr[]=new int[n];
+     for(int i=0;i<n-1;i++)
+     arr[i]=sc.nextInt();
+     int sum=0;
+     for(int i=0;i<n-1;i++){
+      sum+=arr[i];
+     }
+     int t=n*(n+1)/2;
+     int s=t-sum;
+     System.out.println(s);
+    }
+}
+
+o/p:
+
+5
+1 2 4 5
+3
+
+-------------------------------------------------------------------------------------------------------------------------------------------------
+
+2.The Secret Voting Investigation
+
+Problem Statement
+
+During a university election, students cast their votes electronically using unique candidate identification numbers. The election officer, Mr. Joseph, introduces a special recognition award for any candidate receiving strictly more than half of the total votes.
+
+His assistant, Priyanka, receives the voting records in the order in which the votes were submitted. A candidate receiving the highest number of votes does not necessarily qualify for the award unless the candidate satisfies the required majority condition.
+
+Given the recorded votes, determine the candidate eligible for the special recognition award. If no candidate satisfies the condition, display No Majority.
+
+Input Format
+
+The first line contains N, the number of votes.
+
+The second line contains N candidate identification numbers.
+
+Output Format
+
+Print the identification number of the qualifying candidate or No Majority.
+
+Sample Input 1:
+5
+1 2 1 1 3
+
+Sample Output 1:
+1
+
+Sample Input 2:
+6
+2 2 3 2 4 2
+
+Sample Output 2:
+2
+
+Sample Input 3:
+4
+1 2 3 4
+
+Sample Output 3:
+No Majority
+
+program:
+
+import java.util.*;
+class Main{
+public static void main(String[]args){
+Scanner sc=new Scanner(System.in);
+int n=sc.nextInt();
+int arr[]=new int[n];
+for(int i=0;i<n;i++)
+arr[i]=sc.nextInt();
+int max=0;
+for(int i=0;i<n;i++){
+if(arr[i]>max)
+max=arr[i];
+}
+int freq[]=new int[max+1];
+for(int i=0;i<n;i++)
+freq[arr[i]]++;
+int fm=0,mi=-1;
+for(int i=0;i<=max;i++){
+if(freq[i]>fm){
+fm=freq[i];
+mi=i;
+}
+}
+if(fm>n/2)
+System.out.println(mi);
+else
+System.out.println("no majority");
+}
+}
+
+o/p:
+
+5
+1 2 1 1 3
+1
+----------------------------------------------------------------------------------------------------------------------------
+
+3.Upper sum and lower sum:
+
+import java.util.*;
+class Main{
+public static void main(String[]args){
+Scanner sc=new Scanner(System.in);
+int n=sc.nextInt();
+int arr[][]=new int[n][n];
+for(int i=0;i<n;i++){
+  for(int j=0;j<n;j++)
+arr[i][j]=sc.nextInt();
+}
+int ls=0,us=0;
+for(int i=0;i<n;i++){
+  for(int j=0;j<n;j++){
+    if(i<j)
+    us=us+arr[i][j];
+    else if(i>j)
+    ls=ls+arr[i][j];
+  }
+}
+System.out.println("Upper Sum:"+us);
+System.out.println("Lower Sum:"+ls);
+}
+}
+o/p:
+
+3
+5 6 7 8 9 1 2 3 4
+Upper Sum:14
+Lower Sum:13
+----------------------------------------------------------------------------------------------------------------------------
+
+4.The Museum's Rotating Display
+Concepts: Matrix transpose and index manipulation.
+
+Problem Statement
+An international museum managed by Alexander maintains a rectangular digital display containing several historical artifact identification numbers.
+
+During a renovation, the museum purchases a new display system that organizes information vertically instead of horizontally. The technical assistant, Divya, must transfer the existing information into the new system without losing or modifying any identification numbers.
+
+Every horizontal sequence in the original display must become a vertical sequence in the new display, maintaining its original order.
+
+Given the existing display arrangement, help Divya generate the required arrangement for the new system.
+
+Input Format
+The first line contains two integers R and C representing the number of rows and columns.
+
+The next R lines contain C space-separated integers.
+
+Output Format
+Print the modified arrangement containing C rows and R columns.
+
+Sample Input 1:
+
+2 3
+1 2 3
+4 5 6
+
+Sample Output 1:
+
+1 4
+2 5
+3 6
+
+Sample Input 2:
+
+3 2
+10 20
+30 40
+50 60
+
+Sample Output 2:
+
+10 30 50
+20 40 60
+
+Sample Input 3:
+
+2 2
+1 2
+3 4
+
+Sample Output 3:
+
+1 3
+2 4
+
+Constraints
+1 ≤ R, C ≤ 500
+
+−10⁹ ≤ arr[i][j] ≤ 10⁹
+
+All elements must be preserved.
+
+Expected time complexity: O(R × C).
+
+
+program:
+
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+        int m=sc.nextInt();
+        int arr[][]=new int[n][m];
+        for(int i=0;i<n;i++){
+        for(int j=0;j<m;j++){
+        arr[i][j]=sc.nextInt();
+            }
+        }
+          for(int j=0;j<m;j++){
+          for(int i=0;i<n;i++){
+          System.out.print(arr[i][j]);
+          if(i<n-1){
+              System.out.print(" ");
+             }
+          }
+           System.out.println();
+        }
+    }
+}
+
+o/p:
+
+2 3
+1 2 3
+4 5 6
+1 4
+2 5
+3 6
+---------------------------------------------------------------------------------------------------------------------------
+
+5.The Ocean Exploration Mission (Number of Islands)
+
+Concepts: 2D array traversal, DFS, BFS, recursion and connected components.
+
+Problem Statement
+
+A marine research organization sends a team of explorers consisting of Dr. Anderson, Nivetha, and Christopher to investigate an unexplored region of the Pacific Ocean.
+
+Using satellite technology, the researchers generate a rectangular geographical map of the region. Every position in the map is represented by one of two values:
+
+The value 1 represents a portion of land, while the value 0 represents a portion of water.
+
+During their investigation, the researchers discover that several neighboring land portions belong to the same geographical region. Two land portions are considered connected if they share a common horizontal or vertical boundary.
+
+Land portions that touch only at their corners are not considered connected.
+
+The research organization wants to determine how many independent land regions exist in the geographical map. Every connected group of land portions must be counted as a single island, regardless of its size or shape.
+
+Write a Java program to help the researchers determine the total number of independent islands present in the given map.
+
+Island identification visualizer
+
+Map 1Map 2Map 3Map 4
+
+Number of islands3
+
+Water
+
+Island 1
+
+4 land cells
+
+Island 2
+
+1 land cells
+
+Island 3
+
+2 land cells
+
+Each differently colored region represents a separate island. Diagonal connections are not considered.
+
+Input Format
+
+The first line contains two integers R and C representing the number of rows and columns in the geographical map.
+
+The next R lines contain C space-separated integers consisting of only 0 and 1.
+
+Output Format
+
+Print a single integer representing the total number of independent islands.
+
+Sample Input 1:
+
+4 5
+
+1 1 0 0 0
+
+1 1 0 0 0
+
+0 0 1 0 0
+
+0 0 0 1 1
+
+Sample Output 1:
+
+3
+
+Sample Input 2:
+
+3 3
+
+1 0 1
+
+0 1 0
+
+1 0 1
+
+Sample Output 2:
+
+5
+
+Sample Input 3:
+
+3 3
+
+1 1 1
+
+1 0 1
+
+1 1 1
+
+Sample Output 3:
+
+1
+
+
+program:
+
+import java.util.*;
+class Main {
+  public static void process(int arr[][],int i,int j,int m,int n){
+    if(i<0 || j<0 || i>=n || j>=m || arr[i][j]==0){
+    return;
+  }
+  arr[i][j]=0;
+  process(arr,i-1,j,m,n);
+  process(arr,i+1,j,m,n);
+  process(arr,i,j-1,m,n);
+  process(arr,i,j+1,m,n);
+}
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+        int m=sc.nextInt();
+        int arr[][]=new int[n][m]                     ;
+        for(int i=0;i<n;i++){
+        for(int j=0;j<m;j++){
+        arr[i][j]=sc.nextInt();
+            }
+        }
+        int c=0;
+        for(int i=0;i<n;i++){
+          for(int j=0;j<m;j++){
+            if(arr[i][j]==1)
+            c++;
+              process(arr,i,j,m,n);
+          }
+        }   
+        System.out.println(c);
+      }
+}
+
+o/p:
+
+4 5 
+1 1 0 0 0
+1 1 0 0 0
+0 0 1 0 0
+0 0 0 1 1
+3
+----------------------------------------------------------------------------------------------------------------------------
+
+6.
+

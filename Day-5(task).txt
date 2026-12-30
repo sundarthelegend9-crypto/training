@@ -1,0 +1,37 @@
+1.The Robot Communication System
+
+import java.util.Scanner;
+class Main{
+    static void convertToBinary(int n){
+        if(n>1){
+            convertToBinary(n/2);
+        }
+        System.out.print(n%2);
+    }
+    public static void main(String[] args){
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+        if(n==0)
+            System.out.print(0);
+        else
+            convertToBinary(n);
+    }
+}
+-------------------------------------------------------------------------
+2.The Mountain Climbing Challenge
+
+import java.util.Scanner;
+class Main{
+    static int countWays(int n){
+        if(n==1)
+            return 1;
+        if(n==2)
+            return 2;
+        return countWays(n-1)+countWays(n-2);
+    }
+    public static void main(String[] args){
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+        System.out.println(countWays(n));
+    }
+}

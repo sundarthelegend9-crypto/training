@@ -1,0 +1,81 @@
+
+Problem 1: The Smart Parking Revenue System
+Basic | Arrays
+Concepts: Array traversal, frequency counting and mathematical operations.
+Problem Statement
+A shopping mall managed by Mr. Anthony introduces an automated parking system to calculate parking charges based on the duration for which vehicles occupy parking spaces.
+The system records the parking duration of every vehicle in hours. During a monthly financial review, the accounts manager, Shalini, decides to classify vehicles into three different categories based on their parking duration.
+Vehicles parked for up to two hours are charged ₹30. Vehicles parked for more than two hours but not exceeding five hours are charged ₹50. Vehicles parked for more than five hours are charged ₹100.
+Given the parking duration of every vehicle, write a Java program to determine how many vehicles belong to each category and the total revenue generated.
+
+import java.util.*;
+class Main{
+    public static void main(String args[]){
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+        int a=0,b=0,c=0,total=0;
+        for(int i=0;i<n;i++){
+            int h=sc.nextInt();
+            if(h<=2){
+                a++;
+                total+=30;
+            }
+            else if(h<=5){
+                b++;
+                total+=50;
+            }
+            else{
+                c++;
+                total+=100;
+            }
+        }
+        System.out.println(a+" "+b+" "+c);
+        System.out.println(total);
+    }
+}
+
+output:
+6
+1 2 3 4 5 6 
+2 3 1
+310
+
+
+Problem 2: The Digital Library’s Secret Identification Code
+Basic to Intermediate | Strings
+Concepts: Character frequency, duplicate handling and StringBuilder.
+Problem Statement
+An international digital library maintained by Professor Isabella stores thousands of electronic documents. Every document is assigned a textual identification code containing lowercase English letters.
+During a database migration, the technical assistant, Vishal, discovers that some identification codes contain unnecessary repeated characters.
+The library introduces a new identification mechanism in which every character must appear only once. Whenever a character occurs multiple times, only its first occurrence must be preserved, while all subsequent occurrences must be removed.
+The relative order of the preserved characters must remain unchanged because their arrangement represents the document’s original classification. Given the original identification code, generate the modified code and the number of removed characters.
+
+
+
+import java.util.*;
+class Main{
+    public static void main(String args[]){
+        Scanner sc=new Scanner(System.in);
+        String s=sc.nextLine();
+        String ans="";
+        int count=0;
+        for(int i=0;i<s.length();i++){
+            char ch=s.charAt(i);
+            if(ans.indexOf(ch)==-1){
+                ans+=ch;
+            }
+            else{
+                count++;
+            }
+        }
+        System.out.println(ans);
+        System.out.println(count);
+    }
+}
+
+output:
+
+8.1s
+programming
+progamin
+3

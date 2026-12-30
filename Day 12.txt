@@ -1,0 +1,155 @@
+1.Types of casting:
+
+import java.util.*;
+ public class Main{
+        public static void main(String arg[]){
+            circle r1=new rect();
+            rect r2=(rect)r1;
+            r1.get(14);
+            r2.getrect(10,20);
+            r1.print();
+            
+    }
+}
+class circle{
+    int rad=0;
+    public void get(int r){
+        rad=r;
+    }
+    public void print(){
+        System.out.println(3.14*rad*rad);
+    }
+}
+     class rect extends circle{
+        int len=0,br=0;
+        public void getrect(int l,int b){
+            len=l;
+            br=b;
+        }
+       public void print(){
+           super.print();
+           System.out.println(len*br);
+       }
+     }
+     
+Output:
+
+615.44
+200
+-----------------------------------------------------------------------------------------------------------------------------
+
+2.Abstract Method:
+
+class Demo
+{
+public static void main(String arg[ ])
+{
+Rectangle r=new Rectangle(5,10);
+System.out.println("Area of Rectangle ="+ r.area( ));
+System.out.println("Voulme of Rectangle =" + r.volume( ));
+}
+}
+abstract class Polygon
+{
+int a;
+Polygon(int s)
+{
+a=s;
+}
+abstract double area( );
+abstract double volume( );
+}
+class Rectangle extends Polygon
+{
+double side1, side2;
+Rectangle(double s1, double s2)
+{
+super(4);
+side1 = s1;
+side2 = s2;
+}
+double area( )
+{
+double a;
+a = side1 * side2;
+return a;
+}
+double volume( )
+{
+double V;
+V = 2*side1+2*side2;
+return V;
+}
+}
+
+Output:
+
+Area of Rectangle =50.0
+Voulme of Rectangle =30.0
+----------------------------------------------------------------------------------------------------------------------------
+
+3.Interface:
+
+import java.util.*;
+class Main
+{
+public static void main(String arg[])
+{
+Scanner sc=new Scanner(System.in);
+int ch=sc.nextInt();
+switch(ch)
+{
+case 1:
+Vechicle v=new Bike();
+int n=sc.nextInt();
+v.engineType(n);
+break;
+case 2:
+Electric_Vechicle v1=new Bike();
+int cap=sc.nextInt();
+v1.powerCapacity(cap);
+break;
+}
+}
+}
+interface Vechicle
+{
+public void engineType(int n);
+}
+interface Electric_Vechicle
+{
+public void powerCapacity(int c);
+}
+class Bike implements Vechicle,Electric_Vechicle
+{
+public void engineType(int ch)
+{
+if(ch==1)
+System.out.println("Petrol");
+if(ch==2)
+System.out.println("Diesel");
+}
+public void powerCapacity(int c)
+{
+System.out.println("Power Capacity is:"+c);
+}
+}
+
+Output 1:
+
+1
+1
+Petrol
+
+Output 2:
+
+1
+2
+Diesel
+
+Output 3:
+
+2
+100
+Power Capacity is:100
+----------------------------------------------------------------------------------------------------------------------------

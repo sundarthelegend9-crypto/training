@@ -1,0 +1,601 @@
+1.Constructor Overloading:
+
+import java.util.*;
+
+class Bank{
+  int bal;
+  public Bank(){
+    bal=0;
+  }
+  public Bank(int b){
+    bal=b;
+  }
+  public void print(){
+    System.out.println("Balance:"+bal);
+  }
+}
+public class Main {
+    public static void main(String[] args) {
+      Scanner sc=new Scanner(System.in);
+      int ch=sc.nextInt();
+      if(ch==1){
+      Bank b1=new Bank();
+      b1.print();
+      }
+      if(ch==2)
+      {
+      int b=sc.nextInt();
+      Bank b2=new Bank(b);
+      b2.print();
+      }
+      sc.close();
+    }
+}
+
+
+Output 1:
+
+2
+5000
+Balance:5000
+
+Output 2:
+
+1
+Balance:0
+----------------------------------------------------------------------------------------------------------------------------
+
+2.The International Courier Booking System
+
+Difficulty: Basic to Intermediate
+
+Concepts: Parameterized constructors, constructor overloading, this keyword and instance methods.
+
+Problem Statement
+
+An international courier company managed by Christopher provides three different delivery services to its customers. Some customers prefer regular delivery, while others require faster transportation or additional insurance protection for valuable packages.
+
+The company charges ₹40 per kilogram for every package. Express delivery requires an additional charge of ₹100. Customers selecting insured delivery must pay an additional insurance charge equal to 2% of the declared package value.
+
+The booking system must support three different ways of registering a package depending on the information provided by the customer.
+
+When only the package identification number and weight are provided, regular delivery is automatically selected. When an express delivery option is provided, the corresponding delivery charge must be included. When the declared package value is also provided, the insurance charge must be calculated in addition to any applicable express delivery charge.
+
+Write a Java program that creates courier booking objects using different constructors and calculates their final transportation charges.
+
+Class and Method Requirements
+
+Define a class named CourierBooking containing:
+
+Instance variables:
+
+int packageId
+
+double weight
+
+boolean expressDelivery
+
+double declaredValue
+
+Overloaded constructors:
+
+CourierBooking(int packageId, double weight)
+
+CourierBooking(int packageId, double weight, boolean expressDelivery)
+
+CourierBooking(int packageId, double weight, boolean expressDelivery, double declaredValue)
+
+Methods:
+
+double calculateCharge() – Calculates the total delivery charge.
+
+void displayBooking() – Displays the package ID and final charge.
+
+Use the this keyword to initialize instance variables.
+
+Input Format
+
+The first line contains an integer T representing the booking type.
+
+T = 1: Regular booking.
+
+T = 2: Booking with a delivery preference.
+
+T = 3: Booking with a delivery preference and insurance.
+
+For T = 1, the second line contains the package ID and weight.
+
+For T = 2, the second line contains the package ID, weight and express delivery option.
+
+For T = 3, the second line contains the package ID, weight, express delivery option and declared package value.
+
+The express delivery option is represented by 1 for express delivery and 0 for regular delivery.
+
+Output Format
+
+The first line contains the package ID.
+
+The second line contains the total delivery charge rounded to two decimal places.
+
+Sample Input 1:
+
+1
+101 5
+
+Sample Output 1:
+
+101
+200.00
+
+Sample Input 2:
+
+2
+102 3 1
+
+Sample Output 2:
+
+102
+220.00
+
+Sample Input 3:
+
+2
+103 4 0
+
+Sample Output 3:
+
+103
+160.00
+
+Sample Input 4:
+
+3
+104 5 1 10000
+
+Sample Output 4:
+
+104
+500.00
+
+Sample Input 5:
+
+3
+105 2.5 0 5000
+
+Sample Output 5:
+
+105
+200.00
+
+Sample Input 6:
+
+1
+106 0.5
+
+Sample Output 6:
+
+106
+20.00
+
+Constraints
+
+1 ≤ T ≤ 3
+
+1 ≤ packageId ≤ 10⁶
+
+0.5 ≤ weight ≤ 100
+
+0 ≤ declaredValue ≤ 10⁷
+
+The express delivery option must be either 0 or 1.
+
+Constructor overloading must be implemented.
+
+The appropriate constructor must be invoked based on the booking type.
+
+Delivery charges must be calculated inside an instance method.
+
+Expected time complexity: O(1).
+
+Expected auxiliary space complexity: O(1).
+
+
+Solution:
+
+import java.util.*;
+
+class Bank{
+  int bal;
+  public Bank(){
+    bal=0;
+  }
+  public Bank(int b){
+    bal=b;
+  }
+  public void print(){
+    System.out.println("Balance:"+bal);
+  }
+public class Main {
+    public static void main(String[] args) {
+      Scanner sc=new Scanner(System.in);
+      int ch=sc.nextInt();
+      if(ch==1){
+      Bank b1=new Bank();
+      }
+      if(ch==2)
+      {
+      int b=sc.nextInt();
+      Bank b2=new Bank(b);
+      b2.print();
+      }
+    }
+}
+}
+
+Output 1:
+
+2
+102 3 1
+102 220.00
+
+Output 2:
+
+1
+101 5
+101 200.00
+
+Output 3:
+
+3
+105 2.5 0 5000
+105 200.00
+---------------------------------------------------------------------------------------------------------------------------
+
+3.Single Inheritance:
+
+import java.util.*;
+
+class Circle{
+  int rad=0;
+  public void get(int r)
+  {
+    rad=r;
+  }
+  public void print(){
+    System.out.println(3.24*rad*rad);
+  }
+}
+class Rectangle extends Circle{
+  int len,br;
+  public void getRectangle(int l,int b){
+    len=l;
+    br=b;
+}
+public void display(){
+  System.out.println(len*br);
+}
+}
+public class Main {
+    public static void main(String[] args) {
+      Rectangle r1=new Rectangle();
+      r1.get(14);
+      r1.print();
+      r1.getRectangle(10,20);
+      r1.display();
+      }
+    }
+
+
+Output:
+
+635.04
+200
+----------------------------------------------------------------------------------------------------------------------------
+
+4.Final Keyword:
+
+import java.util.*;
+class Main
+{
+public static void main(String arg[])
+{
+Rect r1=new Rect(14,10,20);
+r1.print();
+}
+}
+public final class Circle
+{
+int rad=0;
+public Circle(int r)
+{
+rad=r;
+}
+public void print()
+{
+System.out.println(3.14*rad*rad);
+}
+}
+public class Rect extends Circle
+{
+int len,br;
+public Rect(int r,int l,int b)
+{
+super(r);
+len=l;
+br=b;
+}
+public void print()
+{
+super.print();
+System.out.println(len*br);
+}
+}
+
+
+Output:
+
+615.44
+200
+----------------------------------------------------------------------------------------------------------------------------
+
+5.The Employee Transportation Allowance System
+Concepts: Single inheritance, extends keyword, super keyword and inherited methods.
+
+Problem Statement
+A multinational organization managed by Mr. Alexander maintains a digital record of its employees containing their identification numbers, names and basic salaries.
+
+The organization recently introduces a transportation allowance for employees who travel long distances to reach their workplace. The human resources manager, Harini, decides to extend the existing employee management system instead of developing an entirely new system.
+
+Employees travelling up to 10 kilometres receive an allowance equal to 5% of their basic salary. Employees travelling more than 10 kilometres but not exceeding 30 kilometres receive 10%, while employees travelling more than 30 kilometres receive 15%.
+
+The extended employee record must reuse the existing employee information and include the travelling distance and transportation allowance calculation.
+
+Write a Java program to calculate the final salary of an employee using inheritance.
+
+Class and Method Requirements
+Parent class: Employee
+
+Instance variables:
+
+int employeeId
+
+String employeeName
+
+double basicSalary
+
+Constructor:
+
+- Employee(int id, String name, double salary)
+
+Method:
+
+- void displayEmployee()
+
+Child class: TransportEmployee extends Employee
+
+Instance variable:
+
+- int distance
+
+Constructor:
+
+- TransportEmployee(int id, String name, double salary, int distance)
+
+Methods:
+
+double calculateAllowance()
+
+double calculateFinalSalary()
+
+void displaySalaryDetails()
+
+Use the super keyword to invoke the parent class constructor.
+
+Employee
+
+employeeId, employeeName
+
+basicSalary
+
+displayEmployee()
+
+extends
+
+TransportEmployee
+
+distance
+
+calculateAllowance()
+
+calculateFinalSalary()
+
+displaySalaryDetails()
+
+Input Format
+The first line contains the employee ID.
+
+The second line contains the employee name.
+
+The third line contains the basic salary.
+
+The fourth line contains the travelling distance in kilometres.
+
+Output Format
+The first line contains the employee ID and name.
+
+The second line contains the transportation allowance.
+
+The third line contains the final salary.
+
+Display monetary values rounded to two decimal places.
+
+Sample Input 1:
+
+101
+Arjun
+20000
+8
+
+Sample Output 1:
+
+101 Arjun
+1000.00
+21000.00
+
+Sample Input 2:
+
+102
+Jessica
+30000
+20
+
+Sample Output 2:
+
+102 Jessica
+3000.00
+33000.00
+
+Sample Input 3:
+
+103
+Vikram
+40000
+45
+
+Sample Output 3:
+
+103 Vikram
+6000.00
+46000.00
+
+Sample Input 4:
+
+104
+Meera
+25000
+10
+
+Sample Output 4:
+
+104 Meera
+1250.00
+26250.00
+
+Sample Input 5:
+
+105
+Robert
+50000
+30
+
+Sample Output 5:
+
+105 Robert
+5000.00
+55000.00
+
+Sample Input 6:
+
+106
+Nivetha
+60000
+31
+
+Sample Output 6:
+
+106 Nivetha
+9000.00
+69000.00
+
+Constraints
+1 ≤ employeeId ≤ 10⁶
+
+1 ≤ employeeName.length() ≤ 50
+
+1000 ≤ basicSalary ≤ 10⁷
+
+0 ≤ distance ≤ 500
+
+Single inheritance must be implemented.
+
+Parent class variables must not be redeclared in the child class.
+
+The child class constructor must invoke the parent class constructor.
+
+Expected time complexity: O(1).
+
+
+Solution:
+
+import java.util.*;
+
+ class Employee{
+    int eid;
+    String ename;
+    double bs;
+    public Employee(int id, String n, double s){
+        eid=id;
+        ename=n;
+        bs=s;
+    }
+    public void displayEmployee(){
+            System.out.println(eid+" "+ename);
+        }
+    }
+    class transemp extends Employee{
+        int dis;
+        public transemp(int id,String n,double s,int dis){
+            super(id,n,s);
+            dis=dis;
+        }
+        double calculateAllowance(){
+            if(dis<=10){
+                return (bs*5)/100;
+            }
+            else if(dis<=30){
+                return (bs*10)/100;
+            }else{
+                return (bs*15)/100;
+            }
+        }
+        double calculateFinalSalary(){
+            return bs+calculateAllowance();
+        }
+        void displaySalaryDetails(){
+            displayEmployee();
+            System.out.printf("%.2f\n",calculateAllowance());
+            System.out.printf("%.2f\n",calculateFinalSalary());
+        }
+    }
+     public class Main{
+        public static void main(String arg[]){
+            Scanner sc=new Scanner(System.in);
+            int id=sc.nextInt();
+            String n=sc.next();
+            double s=sc.nextDouble();
+            int d=sc.nextInt();
+            transemp emp=new transemp(id,n,s,d);
+            emp.displaySalaryDetails();
+    }
+}
+
+Output 1:
+
+101
+Arjun
+20000
+8
+101 Arjun
+1000.00
+21000.00
+
+Output 2:
+
+105
+Robert
+50000
+30
+105 Robert
+5000.00
+55000.00
+----------------------------------------------------------------------------------------------------------------------------
