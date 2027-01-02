@@ -1,0 +1,206 @@
+import java.util.*;
+class SLL{
+    public static void main(String arg[]){
+        Scanner sc=new Scanner(System.in);
+        Node head=null;
+        for (int i = 0; i < 5; i++) {
+            int d=sc.nextInt();
+            head=insertBegin(head,d);
+        }
+        head=display(head);
+    }
+    public static Node insertBegin(Node head,int d){
+        Node nn=new Node(d);
+        if(head==null){
+            head=nn;
+            return head;
+        }
+        nn.next=head;
+        head=nn;
+        return head;
+    }
+    public static Node display(Node head){
+        Node t=head;
+        while(t!=null){
+            System.out.print(t.data);
+            t=t.next;
+            if(t!=null){
+                System.out.print("->");
+            }
+        }
+        return t;
+    }
+}
+class Node{
+    int data;
+    Node next;
+    public Node(int d){
+        data=d;
+        next=null;
+    }
+}
+
+
+
+output:
+1 2 3 4 5
+5->4->3->2->1
+
+
+
+-------------------------------------------------------------------------------------------------------------------------------
+import java.util.*;
+class SLL {
+public static void main(String arg[]) {
+Scanner sc = new Scanner(System.in);
+Node head = null;
+for (int i = 0; i < 5; i++) {
+int d = sc.nextInt();
+head = insertBegin(head, d);
+}
+System.out.println("Before deletion:");
+display(head);
+head = deleteFirst(head);
+System.out.println("\nAfter deletion:");
+display(head);
+}
+public static Node insertBegin(Node head, int d) {
+Node nn = new Node(d);
+nn.next = head;
+head = nn;
+return head;
+}
+public static Node deleteFirst(Node head) {
+if (head == null) {
+System.out.println("List is empty");
+return null;
+}
+head = head.next;
+return head;
+}
+public static void display(Node head) {
+Node t = head;
+while (t != null) {
+System.out.print(t.data);
+t = t.next;
+if (t != null) {
+System.out.print(" -> ");
+}
+}
+}
+}
+class Node {
+int data;
+Node next;
+public Node(int d) {
+data = d;
+next = null;
+}
+}
+
+
+
+output:
+1
+2
+3
+4
+5
+Before deletion:
+5 -> 4 -> 3 -> 2 -> 1
+After deletion:
+4 -> 3 -> 2 -> 1
+---------------------------------------------------------------------------------------------------------------------------
+
+import java.util.*;
+class Node {
+int data;
+Node next;
+Node(int d) {
+data = d;
+next = null;
+    }
+}
+public class Main {
+public static void main(String[] args) {
+Scanner sc = new Scanner(System.in);
+Node head = null;
+for (int i = 0; i < 5; i++) {
+int d = sc.nextInt();
+head = insertBegin(head, d);
+}
+System.out.println("Original List:");
+display(head);
+head = insertBegin(head, 5);
+System.out.println("After Insert Beginning:");
+display(head);
+head = insertMid(head, 25, 3);
+System.out.println("After Insert Middle:");
+display(head);
+head = insertEnd(head, 60);
+System.out.println("After Insert End:");
+display(head);
+    }
+public static Node insertBegin(Node head, int d) {
+Node nn = new Node(d);
+nn.next = head;
+return nn;
+}
+public static Node insertMid(Node head, int d, int pos) {
+if (pos < 1) {
+System.out.println("Invalid position");
+return head;
+}
+Node nn = new Node(d);
+if (pos == 1) {
+nn.next = head;
+return nn;
+}
+Node t = head;
+for (int i = 1; i < pos - 1 && t != null; i++) {
+t = t.next;
+}
+if (t == null) {
+System.out.println("Invalid position");
+return head;
+}
+nn.next = t.next;
+t.next = nn;
+return head;
+}
+public static Node insertEnd(Node head, int d) {
+Node nn = new Node(d);
+if (head == null) {
+return nn;
+}
+Node t = head;
+while (t.next != null) {
+t = t.next;
+}
+t.next = nn;
+return head;
+}
+public static void display(Node head) {
+Node t = head;
+while (t != null) {
+System.out.print(t.data + " -> ");
+t = t.next;
+}
+System.out.println("NULL");
+}
+}
+
+output:
+1
+2
+3
+4
+5
+Original List:
+5 -> 4 -> 3 -> 2 -> 1 -> NULL
+After Insert Beginning:
+5 -> 5 -> 4 -> 3 -> 2 -> 1 -> NULL
+After Insert Middle:
+5 -> 5 -> 25 -> 4 -> 3 -> 2 -> 1 -> NULL
+After Insert End:
+5 -> 5 -> 25 -> 4 -> 3 -> 2 -> 1 -> 60 -> NULL
